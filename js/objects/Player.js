@@ -1,14 +1,16 @@
 import { Sprite } from "./Sprite.js";
 import { IMAGE } from "../images.js";
-// import { collide } from "../collision.js";
 import { collideWithRectangles } from "../features/collision.js";
 import { boundToCanvas } from "../features/boundToCanvas.js";
 
 
 
-export class Player extends Sprite {
-    constructor({ pos }) {
-        super({
+export class Player extends Sprite 
+{
+    constructor({ pos }) 
+    {
+        super(
+        {
             pos,
             size: { x: 20, y: 50 },
             drawSize: { x: 46, y: 50},
@@ -43,8 +45,10 @@ export class Player extends Sprite {
         };
     }
 
-    addControls() {
-        document.addEventListener("keydown", (e) => {
+    addControls() 
+    {
+        document.addEventListener("keydown", (e) => 
+        {
             switch (e.key) {
                 case "ArrowRight":
                     this.vel.x = 5;
@@ -53,7 +57,8 @@ export class Player extends Sprite {
                     this.vel.x = -5;
                     break;
                 case "ArrowUp":
-                    if (this.onGround) {
+                    if (this.onGround) 
+                    {
                         this.onGround = false;
                         this.vel.y = -17;
                     }
@@ -62,8 +67,10 @@ export class Player extends Sprite {
             }
         });
 
-        document.addEventListener("keyup", (e) => {
-            if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
+        document.addEventListener("keyup", (e) => 
+        {
+            if (["ArrowRight", "ArrowLeft"].includes(e.key)) 
+            {
                 this.vel.x = 0;
             }
         });

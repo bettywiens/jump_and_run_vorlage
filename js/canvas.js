@@ -17,6 +17,7 @@ ctx.entity.fillStyle = "white";
 ctx.entity.font = "30px sans-serif";
 ctx.entity.textAlign = "center";
 
-export function clearCanvas(key) {
+export function clearCanvas(key) 
+{
     ctx[key].clearRect(0, 0, canvas.size.x, canvas.size.y);
 }

@@ -1,7 +1,8 @@
 import { Level } from "../Level.js";
 import { Rectangle } from "../objects/Rectangle.js";
 
-export const level1 = new Level({
+export const level1 = new Level(
+{
     name: "Level 1",
     tileData:
     {
@@ -25,7 +26,11 @@ export const level1 = new Level({
         
         
     },
-    playerPos: { x: 20, y: 300 },
+    playerPos: 
+    { 
+        x: 20, 
+        y: 300 
+    },
     birdData:
     [{
         x: 100,
@@ -37,5 +42,9 @@ export const level1 = new Level({
         y: 20,
         type: "white",
     }],
-    backgroundData: { name: "CLOUDS", color: "skyblue" },
+    backgroundData: 
+    { 
+        name: "CLOUDS", 
+        color: "skyblue" 
+    },
 });

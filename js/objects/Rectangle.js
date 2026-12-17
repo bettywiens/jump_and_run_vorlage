@@ -1,13 +1,14 @@
-import { ctx } from "../canvas.js";
-
-export class Rectangle {
-    constructor({ pos, size }) {
+export class Rectangle 
+{
+    constructor({ pos, size }) 
+    {
         this.pos = pos;
         this.size = size;
         this.color = "blue";
     }
 
-    draw() {
+    draw() 
+    {
         return;
         // ctx.fillStyle = this.color;
         // ctx.fillRect(
@@ -18,43 +19,53 @@ export class Rectangle {
         // );
     }
 
-    update() {
+    update() 
+    {
         return;
     }
 
-    get left() {
+    get left() 
+    {
         return this.pos.x;
     }
 
-    get right() {
+    get right() 
+    {
         return this.pos.x + this.size.x;
     }
 
-    get top() {
+    get top() 
+    {
         return this.pos.y;
     }
 
-    get bottom() {
+    get bottom() 
+    {
         return this.pos.y + this.size.y;
     }
 
-    setLeft(val) {
+    setLeft(val) 
+    {
         this.pos.x = val;
     }
 
-    setRight(val) {
+    setRight(val) 
+    {
         this.pos.x = val - this.size.x;
     }
 
-    setTop(val) {
+    setTop(val) 
+    {
         this.pos.y = val;
     }
 
-    setBottom(val) {
+    setBottom(val) 
+    {
         this.pos.y = val - this.size.y;
     }
 
-    overlapsWith(obj, offset = { x: 0, y: 0 }) {
+    overlapsWith(obj, offset = { x: 0, y: 0 }) 
+    {
         if (this === obj) return false;
         return (
             this.left + offset.x < obj.right &&

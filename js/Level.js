@@ -20,7 +20,8 @@ const SOLID_TILES =
 
 ];
 
-const STATUS = {
+const STATUS = 
+{
     READY: 1,
     STARTED: 2,
     PAUSED: 3,
@@ -138,6 +139,7 @@ export class Level
 
                     let u1 = u;
                     let u2 = u;
+
                     if (u.includes("-"))
                     {
                         [u1, u2] = u.split("-");
@@ -145,6 +147,7 @@ export class Level
 
                     let v1 = v;
                     let v2 = v;
+
                     if (v.includes("-"))
                     {
                         [v1, v2] = v.split("-");
@@ -169,12 +172,14 @@ export class Level
             {
                 const [x,y] = tileCoord.split(",");
                 const positions = this.tileData[tileCoord];
+
                 for (const pos of positions)
                 {
                     const [u, v] = pos.split(",");
                     
                     let u1 = u;
                     let u2 = u;
+
                     if (u.includes("-"))
                     {
                         [u1, u2] = u.split("-");
@@ -182,6 +187,7 @@ export class Level
 
                     let v1 = v;
                     let v2 = v;
+                    
                     if (v.includes("-"))
                     {
                         [v1, v2] = v.split("-");

@@ -2,8 +2,10 @@ import { Rectangle } from "./Rectangle.js";
 import { ctx, canvas } from "../canvas.js";
 import { Animation } from "../Animation.js";
 
-export class Sprite extends Rectangle {
-    constructor({ pos, size, drawSize, spriteSheet, vel, gravity}) {
+export class Sprite extends Rectangle 
+{
+    constructor({ pos, size, drawSize, spriteSheet, vel, gravity}) 
+    {
         super({ pos, size });
         this.drawSize = drawSize || {...size};
         this.spriteSheet = spriteSheet;
@@ -36,23 +38,28 @@ export class Sprite extends Rectangle {
         ctx.entity.restore();
     }
 
-    get prevLeft() {
+    get prevLeft() 
+    {
         return this.ppos.x;
     }
 
-    get prevRight() {
+    get prevRight() 
+    {
         return this.ppos.x + this.size.x;
     }
 
-    get prevTop() {
+    get prevTop() 
+    {
         return this.ppos.y;
     }
 
-    get prevBottom() {
+    get prevBottom() 
+    {
         return this.ppos.y + this.size.y;
     }
 
-    applyPhysics(deltaTime) {
+    applyPhysics(deltaTime) 
+    {
         this.ppos = { ...this.pos };
         this.onGround = false;
         this.vel.y += this.gravity * deltaTime;
@@ -60,19 +67,23 @@ export class Sprite extends Rectangle {
         this.pos.x += this.vel.x * deltaTime;
     }
 
-    update(objects, deltaTime) {
+    update(objects, deltaTime) 
+    {
         this.applyPhysics(deltaTime);
-        // this.otherFeatures(objects);
+        
         for (const feature of this.features)
         {
             feature(objects);
         }
+
         this.previousStatus = this.status;
         this.calculateStatus();
+
         if (this.vel.x != 0)
         {
             this.orientation = this.vel.x > 0 ? +1 : -1;
         }
+
         this.animation.update(deltaTime);
     }
 

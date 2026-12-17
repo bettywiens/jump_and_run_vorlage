@@ -1,6 +1,6 @@
 import { Sprite } from "./Sprite.js";
 import { IMAGE } from "../images.js";
-import { comeback } from "../features/comback.js";
+import { comeback } from "../features/comeback.js";
 
 
 
@@ -8,7 +8,8 @@ export class Bird extends Sprite
 {
     constructor({pos, type})
     {
-        super({ 
+        super(
+        { 
             pos, 
             size : { x: 32, y: 32}, 
             vel: { x: 2, y: 0}, 
