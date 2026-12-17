@@ -1,12 +1,24 @@
 import { Rectangle } from "./Rectangle.js";
 import { collide } from "../collision.js";
+import { ctx } from "../canvas.js";
 
-export class Box extends Rectangle {
-    constructor({ pos, size, vel, gravity }) {
+export class Sprite extends Rectangle {
+    constructor({ pos, size, drawSize, spriteSheet, vel, gravity }) {
         super({ pos, size });
+        this.drawSize = drawSize || {...size};
         this.vel = vel || { x: 0, y: 0 };
         this.ppos = { ...this.pos };
         this.gravity = gravity || 0;
+        this.status = "idle";
+        this.previousStatus = this.status;
+        this.animationFrames = 
+        {
+            idle: [{ x: 0, y: 0 }],
+        };
+        this.frame = { x: 0, y: 0 };
+        this.animationTimer = 0;
+        this.animationSpeed = 0.2;
+        this.orientation = +1;
     }
 
     get prevLeft() {
@@ -42,6 +54,40 @@ export class Box extends Rectangle {
             collide.right(this, obj);
         }
         this.boundToCanvas();
+        this.calculateStatus();
+        if (this.vel.x != 0)
+        {
+            this.orientation = this.vel.x > 0 ? +1 : -1;
+        }
+        this.updateAnimation(deltaTime);
+        ctx.fillText(this.status, 100, 100);
+    }
+
+    calculateStatus()
+    {
+        return;
+    }
+
+    updateAnimation(deltaTime)
+    {
+        const speed = this.animationSpeed;
+
+        if(this.previousStatus != this.status)
+        {
+            this.animationTimer = 0;
+        }
+        else
+        {
+            this.animationTimer += deltaTime * speed;
+
+            if (this.animationTimer >= this.animationFrames[this.status].length)
+            {
+                this.animationTimer = 0;
+            }
+        }
+
+        const index = Math.floor(this.animationTimer);
+        this.frame = this.animationFrames[this.status][index];
     }
 
     boundToCanvas() {
