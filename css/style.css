@@ -10,6 +10,22 @@ body {
     background: #111;
 }
 canvas {
+    position: absolute;
     border-radius: 4px;
-    background-color: white;
+    
+}
+
+#backgroundCanvas
+{
+    z-index: 0;
+}
+
+#tileCanvas
+{
+    z-index: 1;
+}
+
+#entityCanvas
+{
+    z-index: 2;
 }

@@ -1,8 +1,10 @@
 import { Sprite } from "./Sprite.js";
-import { canvas, ctx } from "../canvas.js";
+import { IMAGE } from "../images.js";
+// import { collide } from "../collision.js";
+import { collideWithRectangles } from "../features/collision.js";
+import { boundToCanvas } from "../features/boundToCanvas.js";
 
-const image = new Image();
-image.src = "../assets/player/player-spritemap-v9-greenpants-edit.png";
+
 
 export class Player extends Sprite {
     constructor({ pos }) {
@@ -12,10 +14,16 @@ export class Player extends Sprite {
             drawSize: { x: 46, y: 50},
             vel: { x: 0, y: 0 },
             gravity: 0.7,
+            spriteSheet: IMAGE.PLAYER,            
         });
         this.color = "red";
         this.addControls();
-        this.animationFrames = 
+        this.features = 
+        [
+            collideWithRectangles(this), 
+            boundToCanvas(this)
+        ];
+        this.animation.frames = 
         {
             idle: [{ x: 0, y: 0 }],
             picking: [{ x: 1, y: 0 }],
@@ -33,25 +41,6 @@ export class Player extends Sprite {
                 { x: 7, y: 1}
             ],
         };
-    }
-
-    draw()
-    {
-        let posX = this.pos.x - (this.drawSize.x - this.size.x) / 2;
-        let posY = this.pos.y - (this.drawSize.y - this.size.y) / 2;
-
-        ctx.save();
-
-        if (this.orientation == -1)
-        {
-            ctx.translate(canvas.width, 0);
-            ctx.scale(-1,1);
-            posX = canvas.width - this.pos.x - this.drawSize.x + (this.drawSize.x - this.size.x) / 2;            
-        } 
-
-        ctx.drawImage(image, this.frame.x * this.drawSize.x, this.frame.y * this.drawSize.y, this.drawSize.x, this.drawSize.y, posX, posY, this.drawSize.x, this.drawSize.y);
-
-        ctx.restore();
     }
 
     addControls() {

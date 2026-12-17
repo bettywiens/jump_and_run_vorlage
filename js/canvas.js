@@ -1,11 +1,22 @@
-export const canvas = document.getElementById("canvas");
+export const canvas = 
+{
+    background: document.getElementById("backgroundCanvas"),
+    tile: document.getElementById("tileCanvas"),
+    entity: document.getElementById("entityCanvas"),
+    size: { x: 640, y: 480}
+};
 
-export const ctx = canvas.getContext("2d");
+export const ctx = 
+{
+    background: canvas.background.getContext("2d"),
+    tile: canvas.tile.getContext("2d"),
+    entity: canvas.entity.getContext("2d"),
+}
 
-ctx.fillStyle = "black";
-ctx.font = "30px sans-serif";
-ctx.textAlign = "center";
+ctx.entity.fillStyle = "white";
+ctx.entity.font = "30px sans-serif";
+ctx.entity.textAlign = "center";
 
 export function clearCanvas(key) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx[key].clearRect(0, 0, canvas.size.x, canvas.size.y);
 }

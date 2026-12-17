@@ -1,24 +1,39 @@
 import { Rectangle } from "./Rectangle.js";
-import { collide } from "../collision.js";
-import { ctx } from "../canvas.js";
+import { ctx, canvas } from "../canvas.js";
+import { Animation } from "../Animation.js";
 
 export class Sprite extends Rectangle {
-    constructor({ pos, size, drawSize, spriteSheet, vel, gravity }) {
+    constructor({ pos, size, drawSize, spriteSheet, vel, gravity}) {
         super({ pos, size });
         this.drawSize = drawSize || {...size};
+        this.spriteSheet = spriteSheet;
         this.vel = vel || { x: 0, y: 0 };
         this.ppos = { ...this.pos };
         this.gravity = gravity || 0;
         this.status = "idle";
         this.previousStatus = this.status;
-        this.animationFrames = 
-        {
-            idle: [{ x: 0, y: 0 }],
-        };
-        this.frame = { x: 0, y: 0 };
-        this.animationTimer = 0;
-        this.animationSpeed = 0.2;
+        this.animation = new Animation({entity: this});        
         this.orientation = +1;
+        this.features = [];
+    }
+
+    draw()
+    {
+        let posX = this.pos.x - (this.drawSize.x - this.size.x) / 2;
+        let posY = this.pos.y - (this.drawSize.y - this.size.y) / 2;
+
+        ctx.entity.save();
+
+        if (this.orientation == -1)
+        {
+            ctx.entity.translate(canvas.size.x, 0);
+            ctx.entity.scale(-1,1);
+            posX = canvas.size.x - this.pos.x - this.drawSize.x + (this.drawSize.x - this.size.x) / 2;            
+        } 
+
+        ctx.entity.drawImage(this.spriteSheet, this.animation.frame.x * this.drawSize.x, this.animation.frame.y * this.drawSize.y, this.drawSize.x, this.drawSize.y, posX, posY, this.drawSize.x, this.drawSize.y);
+
+        ctx.entity.restore();
     }
 
     get prevLeft() {
@@ -47,59 +62,22 @@ export class Sprite extends Rectangle {
 
     update(objects, deltaTime) {
         this.applyPhysics(deltaTime);
-        for (const obj of objects.rectangles) {
-            collide.above(this, obj);
-            collide.below(this, obj);
-            collide.left(this, obj);
-            collide.right(this, obj);
+        // this.otherFeatures(objects);
+        for (const feature of this.features)
+        {
+            feature(objects);
         }
-        this.boundToCanvas();
+        this.previousStatus = this.status;
         this.calculateStatus();
         if (this.vel.x != 0)
         {
             this.orientation = this.vel.x > 0 ? +1 : -1;
         }
-        this.updateAnimation(deltaTime);
-        ctx.fillText(this.status, 100, 100);
+        this.animation.update(deltaTime);
     }
 
     calculateStatus()
     {
         return;
-    }
-
-    updateAnimation(deltaTime)
-    {
-        const speed = this.animationSpeed;
-
-        if(this.previousStatus != this.status)
-        {
-            this.animationTimer = 0;
-        }
-        else
-        {
-            this.animationTimer += deltaTime * speed;
-
-            if (this.animationTimer >= this.animationFrames[this.status].length)
-            {
-                this.animationTimer = 0;
-            }
-        }
-
-        const index = Math.floor(this.animationTimer);
-        this.frame = this.animationFrames[this.status][index];
-    }
-
-    boundToCanvas() {
-        if (this.left < 0) {
-            this.setLeft(0);
-        }
-        if (this.right > canvas.width) {
-            this.setRight(canvas.width);
-        }
-
-        if (this.bottom > canvas.height) {
-            this.setBottom(canvas.height);
-        }
     }
 }

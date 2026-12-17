@@ -8,13 +8,14 @@ export class Rectangle {
     }
 
     draw() {
-        ctx.fillStyle = this.color;
-        ctx.fillRect(
-            this.pos.x,
-            this.pos.y,
-            this.size.x,
-            this.size.y
-        );
+        return;
+        // ctx.fillStyle = this.color;
+        // ctx.fillRect(
+        //     this.pos.x,
+        //     this.pos.y,
+        //     this.size.x,
+        //     this.size.y
+        // );
     }
 
     update() {

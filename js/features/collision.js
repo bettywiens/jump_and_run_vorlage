@@ -1,4 +1,4 @@
-export const collide = {
+const collide = {
     above: (entity, obj) => {
         if (
             entity.prevBottom <= obj.top &&
@@ -37,3 +37,17 @@ export const collide = {
         }
     },
 };
+
+export const collideWithRectangles = (entity) =>
+{
+    return (objects) =>
+    {
+        for (const obj of objects.rectangles) 
+        {
+            collide.above(entity, obj);
+            collide.below(entity, obj);
+            collide.left(entity, obj);
+            collide.right(entity, obj);
+        }
+    }
+}
